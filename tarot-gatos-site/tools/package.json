@@ -1,0 +1,13 @@
+{
+  "name": "tarot-gatos-extrator",
+  "private": true,
+  "type": "module",
+  "description": "Gera data/cartas.json e data/img/*.webp a partir do PDF do guia (só precisa rodar de novo se o PDF mudar).",
+  "scripts": {
+    "extrair": "node extrair.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "4.10.38",
+    "sharp": "0.35.5"
+  }
+}
