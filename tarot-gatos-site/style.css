@@ -119,6 +119,19 @@ dialog::backdrop { background: rgba(8, 8, 10, .78); }
 .corr div { display: grid; grid-template-columns: 100px 1fr; gap: 8px; font-size: 14px; }
 .corr dt { color: var(--muted); }
 .corr dd { margin: 0; }
+.sn-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 4px; }
+.sn {
+  display: inline-flex; align-items: baseline; gap: 5px; padding: 1px 10px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; border: 1px solid currentColor; line-height: 1.5;
+}
+.sn small { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.sn-sim { color: #9fd3a4; background: rgba(159, 211, 164, .1); }
+.sn-nao { color: #e59a9a; background: rgba(229, 154, 154, .1); }
+.sn-talvez { color: #e3c77d; background: rgba(227, 199, 125, .1); }
+.yesno p { margin: 0 0 6px; }
+.yesno p:last-child { margin-bottom: 0; }
+.yesno .sn-row { margin-bottom: 8px; }
+.sn-note { color: var(--muted); font-size: 12.5px; }
 .yesno { padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--panel); border-radius: 0 10px 10px 0; font-size: 14.5px; }
 .d-tabs { margin: 22px 0 6px; position: sticky; top: 59px; z-index: 1; padding: 6px 0; background: var(--bg); }
 .d-tabs button { font-size: 15px; padding: 8px 16px; }

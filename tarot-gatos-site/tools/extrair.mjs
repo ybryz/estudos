@@ -1,6 +1,7 @@
 // uso (dentro de tools/, depois de npm install): node extrair.mjs "<caminho do PDF>" ../data
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 import sharp from 'sharp';
+import { simNao } from './simnao.mjs';
 import fs from 'fs'; import path from 'path';
 const [,, pdfPath, outDir] = process.argv;
 fs.mkdirSync(path.join(outDir,'img'),{recursive:true});
@@ -43,7 +44,7 @@ for (let i=0;i<pages.length;i++){
     elemento:field('Elemento'), astrologia:field('Astrologia'), numerologia:field('Numerologia'),
     kw:{normal:pills(yN,yI), invertida:pills(yI,yS)}, simnao:simnao.replace(/\s+/g,' ').trim(), page:n,
     imagem:[], normal:{geral:[],amor:[],trabalho:[],espiritual:[]}, invertida:{geral:[],amor:[],trabalho:[],espiritual:[]}, conselho:[], refletir:[] };
-  card.id = slug(card.en);
+  card.id = slug(card.en); card.sn = simNao(card);
   // corpo: da "A imagem" até o próximo início de carta / página de capítulo
   let pos=null, sec=null, started=false, prev=null;
   for (let j=i;j<pages.length;j++){

@@ -38,6 +38,7 @@ Depois abra **http://localhost:5178**. Para usar outra porta: `node server.mjs 8
 | `data/cartas.json` | as 78 cartas extraídas do PDF |
 | `data/img/*.webp` | foto de cada carta (420 px, ~30 KB cada) |
 | `tools/extrair.mjs` | script que gerou o JSON e as imagens a partir do PDF |
+| `tools/simnao.mjs` | Sim / Não / Talvez de cada carta (normal e invertida) |
 
 ## Gerar os dados de novo (só se o PDF mudar)
 
@@ -51,3 +52,17 @@ node extrair.mjs "C:/caminho/Tarot dos Gatos - Guia Completo.pdf" ../data
 
 O script usa `pdfjs-dist` para ler o texto com posição (assim separa as palavras-chave de
 cada posição) e as imagens de cada página, e `sharp` para salvar as fotos em WebP.
+
+## Sim, não ou talvez
+
+Cada carta mostra um selo **Sim**, **Não** ou **Talvez** no card e no detalhe (campo `sn` do
+`data/cartas.json`, com `normal` e `invertida`).
+
+- **Posição normal:** vem do próprio guia, da frase "Sim ou não?" de cada carta.
+- **Posição invertida:** o guia não traz essa resposta, então segue a tabela padrão de tarô
+  (a invertida enfraquece ou trava a resposta; cartas difíceis cujo sentido invertido é alívio,
+  como o Diabo ou o Cinco de Copas, melhoram). A tabela fica em `tools/simnao.mjs`.
+- No card, sem filtro de posição, a invertida aparece só quando muda a resposta. Com o filtro
+  **Invertida**, o card mostra a resposta invertida.
+
+Para regravar só esse campo, sem o PDF: `node tools/simnao.mjs data/cartas.json`.

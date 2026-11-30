@@ -2,6 +2,7 @@
 
 const AREAS = { geral: 'Geral', amor: 'Amor e relações', trabalho: 'Trabalho e dinheiro', espiritual: 'Espiritual' };
 const POS = { normal: 'Normal', invertida: 'Invertida' };
+const SN = { sim: 'Sim', nao: 'Não', talvez: 'Talvez' };
 
 // Palavras que viram filtro em vez de termo de busca ("amor invertida" = área amor, posição invertida)
 const AREA_WORDS = {
@@ -150,6 +151,17 @@ function snippet(c, hit, area, pos, terms) {
   return `<p class="snip"><span class="src">${labelOf(label)}</span>${highlight(s, terms)}</p>`;
 }
 
+// Selo Sim/Não/Talvez. No card: a resposta da posição pedida; sem filtro, a invertida só aparece se mudar.
+function snBadge(v, label) {
+  return `<span class="sn sn-${v}">${label ? `<small>${label}</small> ` : ''}${SN[v]}</span>`;
+}
+
+function snTile(c, pos) {
+  if (pos) return `<p class="sn-row">${snBadge(c.sn[pos], pos === 'invertida' ? 'Invertida' : '')}</p>`;
+  const inv = c.sn.invertida !== c.sn.normal ? snBadge(c.sn.invertida, 'Invertida') : '';
+  return `<p class="sn-row">${snBadge(c.sn.normal, inv ? 'Normal' : '')}${inv}</p>`;
+}
+
 function kwChips(list, terms, cls) {
   return list.map((k) => `<li class="${cls}">${highlight(k, terms)}</li>`).join('');
 }
@@ -174,6 +186,7 @@ function render() {
           <p class="meta">${c.arcana === 'maior' ? 'Arcano Maior · ' + esc(c.number) : esc(c.suit)}</p>
           <h2>${highlight(c.name, terms)}</h2>
           <p class="en">${highlight(c.en, terms)}</p>
+          ${snTile(c, pos)}
           ${showKw.map((p) => `<ul class="kw" aria-label="${POS[p]}"><li class="tag ${p}">${POS[p]}</li>${kwChips(c.kw[p].slice(0, 4), terms, '')}</ul>`).join('')}
           ${snippet(c, hit, area, pos, terms)}
         </div>
@@ -218,7 +231,11 @@ function openCard(id) {
           <div><dt>Astrologia</dt><dd>${esc(c.astrologia)}</dd></div>
           <div><dt>Numerologia</dt><dd>${esc(c.numerologia)}</dd></div>
         </dl>
-        <div class="yesno"><strong>Sim ou não?</strong> ${highlight(c.simnao, terms)}</div>
+        <div class="yesno">
+          <p class="sn-row">${snBadge(c.sn.normal, 'Normal')}${snBadge(c.sn.invertida, 'Invertida')}</p>
+          <p><strong>Sim ou não?</strong> ${highlight(c.simnao, terms)}</p>
+          <p class="sn-note">${c.sn.invertida === c.sn.normal ? 'Invertida, a resposta não muda. ' : ''}O guia só traz a resposta da posição normal; a da invertida segue a tabela padrão de tarô.</p>
+        </div>
       </div>
     </div>
     <div class="seg d-tabs" role="tablist">
