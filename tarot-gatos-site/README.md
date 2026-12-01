@@ -52,11 +52,18 @@ powershell -ExecutionPolicy Bypass -File atalho/criar-atalho.ps1
 - Clique numa carta para ver tudo. Setas ← → passam de carta, `Esc` fecha, `/` foca a busca.
   Cada carta tem link próprio (ex.: `http://localhost:5178/#the-fool`).
 
+## Ordem das cartas
+
+No menu do topo, **Ordem das cartas** (`ordem.html`) explica como ler a tiragem: a regra geral
+(na ordem em que saíram, a 1ª primeiro), 1 carta, 3 cartas, tiragens de 6 e 7 cartas e a Cruz Celta
+(10), com o nome e o peso de cada posição, e como somar cartas boas, pesadas e ambíguas e as invertidas.
+
 ## Estrutura
 
 | Arquivo | O que é |
 |---|---|
 | `index.html`, `style.css`, `app.js` | a página (busca, filtros e cartão da carta) |
+| `ordem.html` | página "Ordem das cartas" (como ler cada posição da tiragem) |
 | `server.mjs` | servidor estático de um arquivo, sem dependências |
 | `data/cartas.json` | as 78 cartas extraídas do PDF |
 | `data/img/*.webp` | foto de cada carta (420 px, ~30 KB cada) |
