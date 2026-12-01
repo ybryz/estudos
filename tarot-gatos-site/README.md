@@ -15,6 +15,29 @@ node server.mjs
 
 Depois abra **http://localhost:5178**. Para usar outra porta: `node server.mjs 8080`.
 
+### Ligar com um clique (Windows)
+
+No **Menu Iniciar** há o atalho **Tarot dos Gatos** (com o ícone do gatinho). Ele liga o site
+sem deixar janela aberta e abre **http://localhost:5178** no navegador. Se o site já estiver
+ligado, só abre o navegador. Para deixar fixo no Iniciar: botão direito no atalho >
+**Fixar em Iniciar** (o Windows não deixa um programa fazer isso sozinho).
+
+Para desligar: atalho **Desligar Tarot dos Gatos** no Menu Iniciar (ou `atalho/desligar-tarot.cmd`).
+O site também para quando o computador é desligado; é só clicar no atalho de novo.
+
+| Arquivo | O que faz |
+|---|---|
+| `atalho/ligar-tarot.vbs` | testa a porta 5178; se não responde, roda `node server.mjs` oculto, espera ficar pronto e abre o navegador |
+| `atalho/ligar-tarot.cmd` | o mesmo, para quem preferir dar duplo clique num `.cmd` |
+| `atalho/desligar-tarot.cmd` | encerra o `node` que escuta na porta 5178 (não mexe em outro programa) |
+| `atalho/criar-atalho.ps1` | cria os dois atalhos no Menu Iniciar e o ícone `tarot-gatos.ico` |
+
+Se a pasta do site mudar de lugar, recrie os atalhos:
+
+```sh
+powershell -ExecutionPolicy Bypass -File atalho/criar-atalho.ps1
+```
+
 > Abrir o `index.html` direto (duplo clique) não funciona, porque o navegador bloqueia a
 > leitura do `data/cartas.json` por `file://`. Use o servidor acima.
 
